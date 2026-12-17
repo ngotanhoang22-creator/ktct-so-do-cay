@@ -23,9 +23,6 @@ setTimeout(function(){
 }, 9000);
 </script>
 <title>Sơ đồ cây KTCT 6 chương</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#FAF3E7; --ink:#3B332C; --gray:#857468; --plum:#5C3742; --rose:#A85D6E;
@@ -34,35 +31,34 @@ setTimeout(function(){
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
-  font-family:"Be Vietnam Pro",Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+  font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
 body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input,select{font:inherit}
-button{min-height:38px;min-width:38px;border:1.5px solid var(--line);background:var(--card);
-  color:var(--ink);border-radius:12px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:14px}
+button{min-height:36px;min-width:36px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--ink);border-radius:10px;padding:5px 10px;cursor:pointer;font-weight:600;font-size:13.5px}
 button:active{transform:translateY(1px)}
 button.on{background:var(--plum);color:#FFF7E8;border-color:var(--plum)}
 #relBtn.on{background:var(--teal);border-color:var(--teal);color:#FFFDF4}
+#focusBtn{border-color:#E3A7AE;color:#8F1D2C;background:#FFF3F1;font-weight:800}
+#focusBtn.on{background:#B4232F;border-color:#B4232F;color:#FFF7E8}
 #deepBtn{border-color:#B7A8DC;color:#55468C;background:#F1EBFA;font-weight:700}
 #deepBtn:hover{border-color:#6C5CA8}
-#versionStamp{display:inline-block;margin-top:3px;background:#55468C;color:#FFF7E8;border-radius:999px;
-  padding:2px 11px;font-size:12.5px;font-weight:700;line-height:1.5}
-#deepHintBtn{min-height:34px;border-radius:999px;border-color:#B7A8DC;background:#F1EBFA;color:#55468C;
-  font-size:13px;padding:4px 13px}
-#deepHintBtn b{color:#3E3270}
 /* ---------- header ---------- */
 header{background:rgba(251,246,236,.97);border-bottom:1.5px solid var(--line);
-  padding:8px 10px 7px;z-index:30}
-.hrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tabs button{border-radius:999px;padding:6px 14px}
+  padding:7px 10px 6px;z-index:30}
+.tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.tabs button{border-radius:11px;padding:5px 4px;line-height:1.15;text-align:center}
+.tabName{display:block;font-weight:800;font-size:13.5px;white-space:nowrap}
+.tabPri{display:block;font-size:11px;font-weight:700;opacity:.78;margin-top:2px;white-space:nowrap}
+.controlRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 .tabs button.on{background:var(--rose);border-color:var(--rose);color:#FFF7E8}
 .tabs button.allTab{font-weight:800;border-color:#C9A68A;background:#F7EBD8}
 .tabs button.allTab.on{background:#6E8B67;border-color:#6E8B67;color:#FFFDF4}
 button:hover{border-color:#C9A68A}
 .lvlExtra{display:none}
 .lvlExtra.show{display:inline-block}
-.searchbox{position:relative;flex:1 1 220px;max-width:460px}
+.searchbox{position:relative;flex:1 1 240px;max-width:520px}
 .searchbox input{width:100%;min-height:38px;border:1.5px solid var(--line);border-radius:12px;
   background:#fff;padding:7px 12px;font-size:15px;color:var(--ink)}
 .searchbox input:focus{outline:2px solid var(--teal);outline-offset:1px}
@@ -74,17 +70,25 @@ button:hover{border-color:#C9A68A}
 #results button:last-child{border-bottom:0}
 #results .meta{display:block;color:var(--gray);font-size:12px;font-weight:600;margin-top:2px}
 #results .none{padding:12px;color:var(--gray);font-size:14px}
-.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-left:auto}
-#zoomPct{min-width:58px;text-align:center;font-weight:700;color:var(--plum)}
+.tools{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-left:auto}
+#zoomPct{min-width:48px;text-align:center;font-weight:700;color:var(--plum);font-size:13px}
+.moreTools{position:relative}
+.moreTools summary{min-height:36px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;
+  padding:7px 10px;cursor:pointer;font-weight:700;font-size:13.5px;list-style:none}
+.moreTools summary::-webkit-details-marker{display:none}
+.morePanel{position:absolute;right:0;top:calc(100% + 6px);z-index:60;background:#FFFDF8;border:1.5px solid var(--line);
+  border-radius:14px;box-shadow:0 14px 34px rgba(74,31,42,.18);padding:8px;display:grid;gap:6px;min-width:190px}
+.morePanel button{text-align:left}
 /* ---------- chapter strip ---------- */
-#strip{padding:7px 12px 6px;background:#F3E9D7;border-bottom:1px solid var(--line);background:#F3E9D7;
-  display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;z-index:20}
-#strip h1{font-size:17px;margin:0;color:var(--plum);line-height:1.25}
-#strip .sub{font-size:12.5px;color:var(--gray);line-height:1.35}
-#strip select{min-height:38px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);
-  padding:6px 10px;font-weight:600;font-size:14px;max-width:100%}
-.legend{font-size:12.5px;color:#6B5D52;line-height:1.5}
-.legend b{color:var(--plum)}
+#strip{padding:6px 12px;background:#F3E9D7;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;z-index:20}
+.stripMain{min-width:min(100%,560px);flex:1 1 480px}
+#strip h1{font-size:16.5px;margin:0;color:var(--plum);line-height:1.25}
+#strip .sub{font-size:13px;color:#7A2E3A;font-weight:700;line-height:1.4;margin-top:1px}
+.legendLine{font-size:12px;color:#6B5D52;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legendLine .redStar{color:#C1272D;font-weight:900}
+#strip select{min-height:36px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);
+  padding:5px 9px;font-weight:600;font-size:13.5px;max-width:100%;flex:0 1 280px}
 .sw{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:3px}
 /* ---------- stage ---------- */
 #stage{flex:1;display:flex;min-height:0;position:relative}
@@ -96,6 +100,8 @@ button:hover{border-color:#C9A68A}
 #tree{position:absolute;inset:0;width:100%;height:100%;display:block}
 #tree text{user-select:none;-webkit-user-select:none}
 .node{cursor:pointer}
+.node.dim1{opacity:.58}
+.node.dim2{opacity:.16}
 .node .hit{fill:transparent}
 .node.flash .flashring{stroke:var(--teal);stroke-width:3.5;fill:rgba(14,124,134,.10)}
 #hint{position:absolute;left:10px;bottom:10px;background:rgba(255,253,248,.92);border:1.5px solid var(--line);
@@ -165,18 +171,21 @@ table.mini td:first-child{font-weight:700;color:var(--plum);width:42%}
 .tabs .short,.tools .short{display:none}
 @media (max-width:700px){
   header{padding:6px 8px 5px}
-  .hrow{gap:5px}
-  .tabs{gap:4px;flex-wrap:nowrap}
-  .tabs button{padding:4px 8px;font-size:12.5px;min-height:34px}
+  .tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .tabs button{padding:4px 2px;min-height:38px}
+  .tabName{font-size:12.5px}
+  .tabPri{font-size:10px}
   .tabs .full,.tools .full{display:none}
   .tabs .short,.tools .short{display:inline}
-  .searchbox{flex:1 1 100%;order:3}
+  .searchbox{flex:1 1 100%;order:2}
   .searchbox input{min-height:36px;font-size:14px}
-  .tools{gap:4px;order:2}
+  .tools{gap:4px;order:1;margin-left:0}
   .tools button{padding:4px 8px;font-size:12.5px;min-height:34px}
   #zoomPct{min-width:44px;font-size:13px}
   #strip{padding:6px 10px;gap:4px 10px}
-  #strip .sub,#strip .legend{display:none}
+  #strip .sub{font-size:12px}
+  .legendLine{display:none}
+  #strip select{flex:1 1 160px}
   #strip select{min-height:36px;font-size:13px;padding:4px 8px}
   #lastPage table,#lastPage tbody,#lastPage tr,#lastPage td{display:block;width:100%}
   #lastPage th{display:none}
@@ -195,52 +204,51 @@ table.mini td:first-child{font-weight:700;color:var(--plum);width:42%}
 </head>
 <body>
 <header>
-  <div class="hrow">
-    <nav class="tabs" id="tabs" aria-label="Chọn chương"></nav>
+  <nav class="tabs" id="tabs" aria-label="Chọn chương"></nav>
+  <div class="controlRow">
     <div class="searchbox">
-      <input id="search" type="search" placeholder="Tìm từ khóa trong cả 6 chương, vd: tiền công, độc quyền, m'..." autocomplete="off">
+      <input id="search" type="search" placeholder="Tìm luận điểm, công thức, bẫy trong cả 6 chương..." autocomplete="off">
       <div id="results" role="listbox"></div>
     </div>
     <div class="tools">
+      <button id="focusBtn" class="on" aria-pressed="true" title="Làm mờ phần phụ, chỉ nổi trọng tâm ra thi"><span class="full">Chỉ xem trọng tâm thi</span><span class="short">Trọng tâm</span></button>
       <button id="zoomOut" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
       <span id="zoomPct">100%</span>
       <button id="zoomIn" title="Phóng to" aria-label="Phóng to">+</button>
       <button id="fitBtn"><span class="full">Vừa màn hình</span><span class="short">Vừa khung</span></button>
-      <button id="expandBtn">Mở hết</button>
-      <button id="collapseBtn"><span class="full">Thu gọn hết</span><span class="short">Thu hết</span></button>
-      <button id="levelChBtn" class="lvlExtra" title="Chỉ hiện 6 chương">Cấp chương</button>
-      <button id="levelSecBtn" class="lvlExtra" title="Hiện chương và các mục">Cấp mục</button>
-      <button id="level2Btn" title="Chỉ mở tới cấp 2">Cấp 2</button>
-      <button id="level3Btn" title="Chỉ mở tới cấp 3">Cấp 3</button>
-      <button id="relBtn" class="on" title="Bật tắt lớp đường quan hệ giữa các nút"><span class="full">Đường quan hệ</span><span class="short">Quan hệ</span></button>
+      <button id="relBtn" aria-pressed="false" title="Bật tắt lớp đường quan hệ giữa các nút"><span class="full">Đường quan hệ</span><span class="short">Quan hệ</span></button>
       <button id="deepBtn" title="Mở nhanh tất cả nhánh đào sâu của chương đang xem"><span class="full">Mở nhánh đào sâu</span><span class="short">Đào sâu</span></button>
-      <button id="drawerBtn">Bảng phụ</button>
+      <button id="drawerBtn" aria-expanded="false">Chú giải + bảng phụ</button>
+      <details class="moreTools">
+        <summary>Thêm</summary>
+        <div class="morePanel">
+          <button id="expandBtn">Mở hết cả phần Mở rộng</button>
+          <button id="collapseBtn">Thu về cấp mục</button>
+          <button id="levelChBtn" class="lvlExtra" title="Chỉ hiện 6 chương">Cấp chương</button>
+          <button id="levelSecBtn" class="lvlExtra" title="Hiện chương và các mục">Cấp mục</button>
+          <button id="level2Btn" title="Mở tới cụm trọng tâm">Cấp cụm trọng tâm</button>
+          <button id="level3Btn" title="Mở tới nhánh lý thuyết, cơ chế, bẫy">Cấp nhánh chi tiết</button>
+        </div>
+      </details>
     </div>
   </div>
 </header>
 <div id="strip">
-  <div>
+  <div class="stripMain">
     <h1 id="chTitle"></h1>
     <div class="sub" id="chSub"></div>
-    <span id="versionStamp"></span>
+    <div class="legendLine"><span class="redStar">★ đỏ</span> cụm trọng tâm phải thuộc · ⚠ bẫy Đúng/Sai · ƒx công thức · ◆ đào sâu · Mở rộng là phần phụ, đóng sẵn</div>
   </div>
-  <button id="deepHintBtn" title="Nhảy tới nhánh hỏi sâu Chương 1">Thử tìm <b>“do con người tạo ra”</b> để xem nhánh hỏi sâu Chương 1</button>
   <select id="sectionJump" aria-label="Nhảy tới mục"></select>
-  <div class="legend">
-    <b>★</b> highlight vàng: phải thuộc · <b>ƒx</b> khung trắng: công thức · <b style="color:var(--trap)">⚠</b> đỏ hồng: bẫy ·
-    <b style="color:var(--teal)">nét liền xanh ngọc</b>: suy ra, dẫn tới, tiền đề · <b style="color:var(--purple)">nét đứt tím</b>: móc câu quan hệ ·
-    <b style="color:var(--trap)">đỏ hồng</b>: đối lập, bẫy Đúng/Sai · chạm hoặc rê vào một nút để các đường quan hệ của nút đó sáng lên ·
-    nút Đường quan hệ bật tắt lớp này · <b style="color:#55468C">◆ tím than, nhãn ĐÀO SÂU</b>: nhánh đào sâu bản chất, cơ chế, phân biệt, bẫy · bấm nút tròn mũi tên ở cuối nút để thu gọn hoặc mở rộng nhánh con
-  </div>
 </div>
 <div id="stage">
   <div id="canvasWrap">
     <svg id="tree" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ cây"></svg>
     <div id="loading" role="status"><div class="spin" aria-hidden="true"></div>
-      <div id="loadMsg">Đang nạp sơ đồ 2.051 lá của cả 6 chương...</div>
+      <div id="loadMsg">Đang nạp cây trọng tâm thi...</div>
       <button id="loadReload" onclick="location.reload()">Tải lại trang</button></div>
     <div id="nodeInfo"></div>
-    <div id="hint">Bấm nút tròn mũi tên ở cuối một nút để mở hoặc thu gọn nhánh con · chạm vào một nút để đường quan hệ của nút sáng lên, chạm chỗ trống để tắt · kéo để di chuyển · chụm hai ngón hoặc cuộn chuột để zoom.</div>
+    <div id="hint">Bấm nút tròn mũi tên để mở cụm trọng tâm · kéo để di chuyển · chụm hai ngón hoặc cuộn chuột để zoom.</div>
   </div>
   <aside id="drawer" aria-label="Bảng phụ"></aside>
 </div>
@@ -253,6 +261,8 @@ var LAST_HTML = "<h1>Trang cuối · Toán Bài 5, 6, 7 · Khung viết Đúng/S
 var TEAL = "#4F8577", PURPLE = "#8B7BB5", TRAP = "#B04A5E", INK = "#3B332C", GRAY = "#857468";
 var DEEP = "#55468C", DEEP_BG = "#EAE3F8";
 var VERSION_TIME = "17/12/2026 18:16";
+/* Exam-first plan: per chapter/section, focus clusters [proposition, original branch indexes] + extension branch indexes. Every original branch is assigned once. */
+var EXAM_PLAN = [[{"g": [["Quy luật là quan hệ bản chất, tất yếu, lặp lại", [0]], ["Bản chất, tất yếu, lặp lại phải hiểu đúng", [4]], ["Nhận thức quy luật để vận dụng", [2]]], "x": [1, 3]}, {"g": [["Khách quan: không phụ thuộc ý chí", [0]], ["Tất yếu và lặp lại khi đủ điều kiện", [1, 2, 6]], ["Lịch sử: điều kiện đổi, quy luật đổi theo", [3]]], "x": [4, 5]}, {"g": [["Chung: có ở mọi phương thức sản xuất", [0]], ["Đặc thù: có ở một số phương thức", [1]], ["Riêng: chỉ có ở một phương thức", [2]], ["Phân loại theo phạm vi tồn tại", [3]]], "x": [4]}, {"g": [["Quan hệ sản xuất phù hợp thì thúc đẩy", [1]], ["Lạc hậu hay vượt trước đều kìm hãm", [3]], ["Lực lượng sản xuất đổi, quan hệ sản xuất phải đổi theo", [0]]], "x": [2, 4]}, {"g": [["Quy luật khách quan, chính sách chủ quan", [0, 1]], ["Chính sách chỉ vận dụng quy luật", [2]], ["Con người nhận thức, không tạo ra quy luật", [4]]], "x": [3]}, {"g": [["Đổi mới 1986 là vận dụng quy luật phù hợp", [0]], ["Phán quyết trước, lý thuyết và ví dụ sau", [4]], ["Viết Đúng/Sai phải chốt lại luận điểm", [2]]], "x": [1, 3]}], [{"g": [["Sản xuất hàng hóa cần đủ hai điều kiện", [0, 2]], ["Hàng hóa chốt ở trao đổi, mua bán", [1]], ["Dịch vụ trao đổi được cũng là hàng hóa", [3]]], "x": []}, {"g": [["Giá trị sử dụng là thuộc tính tự nhiên", [0]], ["Giá trị là lao động xã hội kết tinh", [1]], ["Lao động cụ thể tạo giá trị sử dụng, trừu tượng tạo giá trị", [2, 5]], ["Lao động phức tạp bằng nhiều lao động giản đơn", [3]], ["Hai thuộc tính thống nhất mà mâu thuẫn", [4]]], "x": []}, {"g": [["Lượng giá trị bằng thời gian lao động xã hội cần thiết", [0, 3]], ["Một đơn vị hàng hóa gồm c, v và m", [1]], ["Năng suất xã hội đổi thì lượng giá trị đổi", [2]], ["Lượng giá trị khác tổng giá trị", [4]]], "x": []}, {"g": [["Năng suất tăng: giá trị một đơn vị giảm", [0, 3]], ["Cường độ tăng: tổng giá trị tăng", [1]], ["Đảo năng suất và cường độ là bẫy kinh điển", [2, 4]]], "x": [5]}, {"g": [["Bốn hình thái: giản đơn, mở rộng, chung, tiền tệ", [1]], ["Tiền ra đời từ phát triển trao đổi", [2]], ["Giá trị phải biểu hiện qua vật ngang giá", [0, 3]]], "x": []}, {"g": [["Tiền là hàng hóa đặc biệt làm vật ngang giá chung", [0, 3]], ["Năm chức năng phải kể đúng thứ tự", [2, 4]], ["Tiền ký hiệu không thay được mọi chức năng", [1]]], "x": []}, {"g": [["Lượng tiền cần thiết bằng tổng giá cả chia tốc độ lưu thông", [0, 4]], ["Phát hành vượt nhu cầu gây lạm phát", [2, 5]], ["Phát hành phải theo quy luật lưu thông tiền tệ", [3]]], "x": [1]}, {"g": [["Sản xuất và trao đổi theo hao phí xã hội cần thiết", [0, 2]], ["Giá cả xoay quanh giá trị, lệch do cung cầu", [1, 3]], ["Quy luật giá trị là trục, cung cầu gây lệch", [4]]], "x": []}, {"g": [["Cạnh tranh trong ngành và giữa các ngành khác kết quả", [0, 6]], ["Thị trường và cơ chế thị trường tự điều tiết", [1, 2, 7]], ["Kinh tế thị trường có ưu thế và khuyết tật", [3]]], "x": [4, 5]}], [{"g": [["Sức lao động thành hàng hóa khi đủ hai điều kiện", [0]], ["Giá trị sức lao động gồm tư liệu sinh hoạt cần thiết", [1]], ["Giá trị sử dụng đặc biệt tạo ra v và m", [2]], ["Bán sức lao động, không bán lao động", [3, 5]], ["Hàng hóa sức lao động là bước ngoặt của CNTB", [4]]], "x": []}, {"g": [["m sinh trong sản xuất, không sinh trong lưu thông", [0, 1, 5]], ["Ngày lao động gồm tất yếu và thặng dư", [2, 6]], ["Lao động cụ thể chuyển c, trừu tượng tạo v và m", [3]], ["Quan hệ tư bản là quan hệ bóc lột m", [4]]], "x": []}, {"g": [["c không sinh m, v trực tiếp sinh m", [0, 1, 5]], ["Hai tiêu chí phân loại tư bản không được trộn", [2, 3, 6]], ["W chỉ cộng c tiêu hao, không cộng toàn bộ c ứng", [4]]], "x": []}, {"g": [["m' bằng m chia v, đo mức bóc lột", [0]], ["M bằng m' nhân V, đo quy mô bóc lột", [1]], ["p' bằng m chia c cộng v, luôn nhỏ hơn m'", [2, 4]], ["Chi phí, giá trị và lợi nhuận khác nhau", [3]]], "x": []}, {"g": [["Tuyệt đối: kéo ngày hoặc tăng cường độ", [1]], ["Tương đối: rút thời gian lao động tất yếu", [2]], ["Siêu ngạch: năng suất cá biệt cao, chỉ tạm thời", [3]], ["Ba phương pháp cùng tăng phần thặng dư", [0, 4]]], "x": []}, {"g": [["Tiền công là giá cả của sức lao động", [0, 5]], ["Tiền công có hình thức theo thời gian và sản phẩm", [1]], ["Thực tế bằng danh nghĩa chia chỉ số giá", [2, 6]]], "x": [3, 4]}, {"g": [["Tích lũy là biến m thành tư bản mới", [0, 5]], ["Tích tụ khác tập trung ở quy mô xã hội", [1]], ["Cấu tạo hữu cơ c/v tăng gây hệ quả dây chuyền", [2, 6]], ["Tích lũy làm giàu và bần cùng hóa cùng lúc", [4, 7]]], "x": [3]}, {"g": [["Tuần hoàn là vận động qua ba giai đoạn", [0]], ["Chu chuyển nhanh thì m trong năm tăng", [1, 3]], ["Tính n phải đổi đơn vị thời gian trước", [2]], ["Tuần hoàn khác chu chuyển ở tính lặp lại", [4]]], "x": []}, {"g": [["Cạnh tranh giữa các ngành san bằng lợi nhuận", [0]], ["Lợi nhuận bình quân tính trên tổng tư bản xã hội", [2, 3]], ["Tổng giá cả sản xuất bằng tổng giá trị", [1]]], "x": []}, {"g": [["Lợi nhuận thương nghiệp là phần m được chia", [0]], ["Lợi tức là phần m trả cho tư bản cho vay", [1]], ["Địa tô là phần m vượt lợi nhuận bình quân", [2]], ["Phân phối m che giấu nguồn gốc bóc lột", [4, 5]]], "x": [3, 6]}], [{"g": [["Cạnh tranh tự do sinh tập trung, tập trung sinh độc quyền", [3, 4]], ["Độc quyền không thủ tiêu cạnh tranh", [5]], ["Cạnh tranh trong ngành khác cạnh tranh giữa các ngành", [0, 1]]], "x": [2, 6]}, {"g": [["Cartel, Syndicate, Trust đi từ lỏng tới chặt", [0, 1, 2, 3]], ["Consortium và Concern liên kết chặt, đa ngành", [4, 5]], ["Phân biệt hình thức theo mức độ liên kết", [7]]], "x": [6, 8]}, {"g": [["Giá độc quyền cao khi bán, thấp khi mua", [0, 1]], ["Lợi nhuận độc quyền vượt lợi nhuận bình quân", [2, 3]], ["Độc quyền vừa thúc đẩy vừa kìm hãm", [5]]], "x": [4, 6, 7, 8]}, {"g": [["Tư bản tài chính hợp nhất ngân hàng và công nghiệp độc quyền", [0]], ["Đầu sỏ tài chính khống chế qua chế độ tham dự", [1, 2]], ["Tư bản tài chính khác tư bản ngân hàng đơn thuần", [4]]], "x": [3, 5, 6]}, {"g": [["Xuất khẩu tư bản khác xuất khẩu hàng hóa", [0, 1, 2, 3]], ["Liên minh độc quyền quốc tế phân chia thế giới về kinh tế", [4]], ["Cường quốc phân chia lãnh thổ thế giới", [5]], ["Năm đặc điểm Lênin nối thành một chuỗi", [6]]], "x": [7, 8]}, {"g": [["Độc quyền nhà nước kết hợp độc quyền và nhà nước tư sản", [0, 2, 4]], ["Nguyên nhân và công cụ điều tiết của độc quyền nhà nước", [1, 3]], ["Độc quyền nhà nước khác kinh tế nhà nước Việt Nam", [5]]], "x": [6, 7]}, {"g": [["Biểu hiện mới vẫn giữ năm đặc điểm Lênin", [0, 1, 2, 3, 4]], ["Độc quyền nhà nước đổi hình thức, giữ bản chất", [5]], ["Hình thức mới không xóa bản chất độc quyền", [7]]], "x": [6]}, {"g": [["Độc quyền tạo tiền đề vật chất cho xã hội mới", [0]], ["Sản xuất xã hội hóa, chiếm hữu vẫn tư nhân", [1, 2]], ["Giới hạn lịch sử nằm ở mâu thuẫn cơ bản", [5]]], "x": [3, 4]}], [{"g": [["Thị trường là phương tiện, định hướng XHCN là bản chất", [0]], ["Tính phổ biến của kinh tế thị trường có 8 điểm", [1]], ["Định hướng XHCN có 4 điểm phải kể đủ", [2, 3]]], "x": [4, 5]}, {"g": [["Đặc trưng cơ bản phải kể đủ năm mặt", [1]], ["Đi qua kinh tế thị trường là tất yếu khách quan", [0]], ["LLSX thấp và nhiều tầng buộc dùng thị trường", [3]]], "x": [2]}, {"g": [["Kinh tế nhà nước chủ đạo, không độc quyền mọi ngành", [1]], ["Kinh tế tư nhân là động lực quan trọng", [2]], ["Chủ đạo khác động lực ở vai trò", [4]]], "x": [0, 3, 5]}, {"g": [["Thị trường phân bổ nguồn lực là chủ yếu", [0]], ["Nhà nước định hướng, điều tiết, khắc phục khuyết tật", [1]], ["Khung quản lí đủ Đảng, Nhà nước, nhân dân", [2]]], "x": [3, 4]}, {"g": [["Thể chế gồm luật chơi, người chơi, cách chơi, sân chơi", [0, 1]], ["Thể chế yếu sinh xin cho và tham nhũng", [3]], ["Hoàn thiện thể chế phải đồng bộ", [2]]], "x": [4, 5]}, {"g": [["Lợi ích vừa thống nhất vừa mâu thuẫn", [0, 1]], ["Nhà nước hài hòa lợi ích bằng thể chế và an sinh", [2]], ["Công bằng không phải cào bằng", [3]]], "x": [4, 5, 6]}, {"g": [["CNH, HĐH chuyển sản xuất thủ công sang máy móc hiện đại", [0]], ["CNH, HĐH là tất yếu với Việt Nam", [1]], ["Việt Nam rút ngắn, gắn tri thức và bền vững", [2, 4]]], "x": [3, 5]}, {"g": [["CMCN 4.0 vừa tạo cơ hội vừa gây thách thức", [2]], ["Kinh tế tri thức là hướng thích ứng 4.0", [3]], ["Đi tắt phải gắn với nội lực", [5]]], "x": [0, 1, 4]}], [{"g": [["Hội nhập là gắn kinh tế Việt Nam với thế giới", [0]], ["Hội nhập không chỉ là xuất nhập khẩu", [1]], ["Hội nhập không phải hòa tan mất mình", [4]]], "x": [2, 3]}, {"g": [["Toàn cầu hóa làm hội nhập thành tất yếu", [0, 4]], ["Đứng ngoài sẽ mất thị trường, vốn và công nghệ", [2]], ["Nhu cầu trong nước thúc đẩy hội nhập", [1]]], "x": [3, 5]}, {"g": [["Nội dung hội nhập gồm năm lĩnh vực", [0]], ["Hình thức hội nhập gồm bốn cấp độ", [1]], ["Hội nhập không chỉ gồm thương mại", [3]]], "x": [2, 4]}, {"g": [["Hội nhập mở thị trường, vốn, công nghệ và việc làm", [0]], ["Cơ hội chỉ thành động lực khi nội lực mạnh", [2]], ["Cơ hội lớn phải đi cùng năng lực cạnh tranh", [1]]], "x": [3]}, {"g": [["Hội nhập có bảy tác động tiêu cực phải nêu", [0]], ["Chỉ toàn lợi ích hoặc chỉ toàn thiệt hại đều sai", [3, 4, 5]], ["Thách thức lớn nằm ở sức cạnh tranh nội tại", [1]]], "x": [2, 6, 7]}, {"g": [["Hội nhập chủ động, tích cực và có chọn lọc", [0]], ["Hòa nhập nhưng không hòa tan", [1]], ["Độc lập tự chủ dựa vào nội lực là chính", [2, 5]]], "x": [3, 4]}, {"g": [["Nâng sức cạnh tranh nội tại là việc gốc", [1]], ["Thu hút FDI phải chọn chất lượng cao", [3]], ["Đa dạng hóa đối tác để giảm rủi ro", [4]]], "x": [0, 2, 5, 6, 7]}, {"g": [["Các mốc hội nhập của Việt Nam phải nhớ đúng thứ tự", [0]], ["Dạng đề Chương 6 thường hỏi hai mặt và nguyên tắc", [4]], ["Liên hệ Việt Nam phải gắn cơ hội với thách thức", [3]]], "x": [1, 2, 5]}]];
 /* deep-dive branch roots: depth-2 nodes that dig into essence, mechanism, distinctions, traps */
 var DEEP_RE = /hỏi sâu|sâu hơn|phân biệt sâu|điều kiện sâu|sâu hơn thương mại|phân biệt|vì sao|ra sao|thế nào|ở đâu|khi nào|đừng trộn|đừng lẫn|từng bước|chuỗi nhân quả|phán quyết|cách viết|cách phân biệt|nghĩa là gì|khác nhau|lệch nhau|đi ngược|mặt trái|bước ngoặt|dây chuyền|ai quyết định|phía ai|nằm ở đâu|kể đủ|khác hẳn|ý nghĩa của|ý nghĩa khác|hình thành qua|nguồn gốc bị che giấu|gọi là giả|tự điều tiết|trục phân biệt|giải thích trục|đối chiếu|làm được gì|trả giá|hay gặp|không phải định mệnh|mâu thuẫn nhau|mâu thuẫn công thức chung và|vượt trước|mặt động|hai vai trò|chia việc|méo mó|gắn kết|không phải hòa tan|hợp nhất hai thế lực|nối nhau|khung tự luận|hình thức đổi|nhận diện|điều kiện gì|nội lực là chính|bóc lột thêm|thúc đẩy và kìm hãm|sợ cạnh tranh|khác ở chỗ|mức độ liên kết|hai mặt cùng lúc/i;
 var ROW_H = 34, ROOT_W = 210;
@@ -271,15 +281,80 @@ function norm(s){
   return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/\s+/g," ").trim();
 }
 
+function examRole(label, deep){
+  var t = stripFlags(label).text;
+  if (/^⚠/.test(label) || /phán quyết/i.test(t)) return "Phán quyết";
+  if (/^#/.test(label) || /ví dụ/i.test(t)) return "Ví dụ";
+  if (/phân biệt|đừng trộn|đừng lẫn|đối chiếu|khác nhau|đừng trộn lẫn/i.test(t)) return "Bẫy kề";
+  if (deep || /vì sao|cơ chế|chuỗi nhân quả|từng bước|hỏi sâu/i.test(t)) return "Cơ chế";
+  return "Lý thuyết gốc";
+}
+var ROLE_ORDER = {"Phán quyết":0, "Lý thuyết gốc":1, "Cơ chế":2, "Ví dụ":3, "Bẫy kề":4};
+function rawLeafCount(raw){
+  var kids = Array.isArray(raw) ? (raw[1] || []) : (raw.children || []);
+  return kids.length ? kids.reduce(function(a,c){ return a + rawLeafCount(c); },0) : 1;
+}
+function wrapBranch(raw, main){
+  var deep = DEEP_RE.test(stripFlags(raw[0]).text);
+  return {label:raw[0], children:raw[1] || [], deep:deep, role:main ? examRole(raw[0], deep) : "", main:!!main};
+}
+/* Restructure each section: 3-5 red focus clusters first (each a potential True/False proposition),
+   supplementary branches move into one closed Mở rộng branch. Original leaves are preserved exactly once. */
+/* Sections outside the exam allocation are supplementary as a whole: Ch4 biểu hiện mới/vai trò,
+   Ch5 thành phần/thị trường-thể chế/CMCN 4.0, Ch6 ngoài khái niệm và nguyên tắc độc lập tự chủ. */
+var EXTENSION_SECTIONS = {"4-6":1,"4-7":1,"5-2":1,"5-3":1,"5-4":1,"5-7":1,
+  "6-1":1,"6-2":1,"6-3":1,"6-4":1,"6-6":1,"6-7":1};
+DATA.forEach(function(ch, ci){
+  ch.mainLeaves = 0; ch.extensionLeaves = 0;
+  ch.sections.forEach(function(sec, si){
+    if (EXTENSION_SECTIONS[ch.num + "-" + si]){
+      sec.extensionSection = true;
+      sec.tree = [{label:"Mở rộng · ngoài trọng tâm thi", extension:true, main:false,
+        children:sec.tree.map(function(raw){
+          ch.extensionLeaves += rawLeafCount(raw);
+          return wrapBranch(raw, false);
+        })}];
+      return;
+    }
+    var plan = EXAM_PLAN[ci][si], used = {}, children = [];
+    plan.g.forEach(function(group){
+      var branches = group[1].map(function(idx, order){
+        used[idx] = 1;
+        var b = wrapBranch(sec.tree[idx], true); b._order = order;
+        ch.mainLeaves += rawLeafCount(sec.tree[idx]);
+        return b;
+      });
+      branches.sort(function(a,b){ return (ROLE_ORDER[a.role]-ROLE_ORDER[b.role]) || (a._order-b._order); });
+      children.push({label:group[0], children:branches, focus:true, main:true});
+    });
+    var extIdx = plan.x.slice();
+    sec.tree.forEach(function(raw, idx){ if (!used[idx] && extIdx.indexOf(idx)<0) extIdx.push(idx); });
+    if (extIdx.length){
+      children.push({label:"Mở rộng · phần phụ", extension:true, main:false,
+        children:extIdx.map(function(idx){
+          ch.extensionLeaves += rawLeafCount(sec.tree[idx]);
+          return wrapBranch(sec.tree[idx], false);
+        })});
+    }
+    sec.tree = children;
+  });
+});
+
 /* ---------- build node trees ---------- */
 var measureCtx = document.createElement("canvas").getContext("2d");
 function textW(s, font){ measureCtx.font = font; return measureCtx.measureText(s).width; }
 function fontFor(depth){
-  if (depth===1) return "800 20px 'Be Vietnam Pro', Arial, sans-serif";
-  if (depth===2) return "700 17px 'Be Vietnam Pro', Arial, sans-serif";
-  return "500 15.5px 'Be Vietnam Pro', Arial, sans-serif";
+  if (depth===1) return "800 20px Arial, Helvetica, sans-serif";
+  if (depth===2) return "700 17px Arial, Helvetica, sans-serif";
+  return "500 15.5px Arial, Helvetica, sans-serif";
 }
 function fontSizeFor(depth){ return depth===1 ? 20 : (depth===2 ? 17 : 15.5); }
+function fontForNode(n){
+  if (n.focus) return "800 17px Arial, Helvetica, sans-serif";
+  if (n.extension) return "700 15.5px Arial, Helvetica, sans-serif";
+  return fontFor(n.depth);
+}
+function fontSizeForNode(n){ return n.focus ? 17 : fontSizeFor(n.depth); }
 
 function computeCols(ch){
   ch.colX = {}; var x = ROOT_W + 46;
@@ -287,7 +362,7 @@ function computeCols(ch){
     var maxw = 150;
     ch.nodes.forEach(function(n){
       if (n.depth!==d) return;
-      var w = textW(displayLabel(n), fontFor(d)) + 78;
+      var w = textW(displayLabel(n), fontForNode(n)) + 78;
       if (w>maxw) maxw = w;
     });
     ch.colX[d] = x;
@@ -299,14 +374,18 @@ DATA.forEach(function(ch){
   ch.nodes = []; ch.byLabel = {};
   ch.sections.forEach(function(sec, si){
     function build(raw, depth, parent){
-      var parsed = stripFlags(raw[0]);
-      var node = {label:raw[0], text:parsed.text, flags:parsed.flags, depth:depth,
+      var rawLabel = Array.isArray(raw) ? raw[0] : raw.label;
+      var rawKids = Array.isArray(raw) ? (raw[1] || []) : (raw.children || []);
+      var parsed = stripFlags(rawLabel);
+      var node = {label:rawLabel, text:parsed.text, flags:parsed.flags, depth:depth,
         section:si, color:sec.color, children:[], parent:parent, collapsed:false,
-        deep:depth===2 && DEEP_RE.test(parsed.text), deepCount:0,
+        deep:!!raw.deep, deepCount:0, focus:!!raw.focus, extension:!!raw.extension,
+        extensionPath:!!(raw.extension || (parent && parent.extensionPath)),
+        role:raw.role || "", main:raw.main !== false && !(parent && parent.extensionPath),
         id:ch.num + "-" + ch.nodes.length, x:0, y:0, w:0, leaves:0};
       ch.nodes.push(node);
       if (!ch.byLabel[node.text]) ch.byLabel[node.text] = node;
-      (raw[1]||[]).forEach(function(c){ node.children.push(build(c, depth+1, node)); });
+      rawKids.forEach(function(c){ node.children.push(build(c, depth+1, node)); });
       node.leaves = node.children.length ? node.children.reduce(function(a,c){return a+c.leaves;},0) : 1;
       return node;
     }
@@ -368,7 +447,8 @@ var ALL = (function(){
     function clone(n, parent, depth){
       var c = {label:n.label, text:n.text, flags:n.flags, depth:depth, section:ci,
         color:n.color, children:[], parent:parent, collapsed:false,
-        deep:!!n.deep, deepCount:n.deepCount || 0,
+        deep:!!n.deep, deepCount:n.deepCount || 0, focus:!!n.focus, extension:!!n.extension,
+        extensionPath:!!n.extensionPath, role:n.role || "", main:n.main !== false,
         id:"all-" + n.id, x:0, y:0, w:0, leaves:n.leaves, ci:ci};
       map[n.id] = c; allCloneById[n.id] = c; nodes.push(c);
       n.children.forEach(function(k){ c.children.push(clone(k, c, depth+1)); });
@@ -377,7 +457,7 @@ var ALL = (function(){
     var chNode = {label:"Chương " + ch.num + " · " + ch.short,
       text:"Chương " + ch.num + " · " + ch.short, flags:"", depth:1, section:ci,
       color:CH_COLORS[ci], children:[], parent:null, collapsed:false,
-      deep:false, deepCount:ch.deepTotal || 0,
+      deep:false, deepCount:ch.deepTotal || 0, focus:false, extension:false, extensionPath:false, role:"", main:true,
       id:"all-ch" + ch.num, x:0, y:0, w:0, leaves:ch.totalLeaves, ci:ci};
     nodes.push(chNode);
     ch.sections.forEach(function(sec){
@@ -396,10 +476,12 @@ var ALL = (function(){
       relations.push({a:allCloneById[na.id], b:allCloneById[nb.id], label:r[4], type:r[5], cross:true});
   });
   var total = DATA.reduce(function(a,c){ return a + c.totalLeaves; }, 0);
-  var all = {num:0, short:"Tất cả 6 chương",
-    rootLines:["KTCT", "6 chương", total.toLocaleString("vi-VN") + " lá"],
-    subtitle:"Tất cả 6 chương trong một sơ đồ · " + total.toLocaleString("vi-VN") +
-      " lá cuối · bấm nút tròn mũi tên ở mỗi chương để mở mục, hoặc bấm Cấp mục, Cấp 2, Cấp 3",
+  var mainTotal = DATA.reduce(function(a,c){ return a + c.mainLeaves; }, 0);
+  var extTotal = DATA.reduce(function(a,c){ return a + c.extensionLeaves; }, 0);
+  var all = {num:0, short:"Tất cả 6 chương", mainLeaves:mainTotal, extensionLeaves:extTotal,
+    rootLines:["KTCT", "Trọng tâm thi", mainTotal.toLocaleString("vi-VN") + " lá chính"],
+    subtitle:"Ưu tiên Chương 2-3 · Chương 4: 1 câu · Chương 5+6: 1-2 câu · Chương 1: chỉ quy luật kinh tế · Cây chính " +
+      mainTotal.toLocaleString("vi-VN") + " lá trọng tâm · Mở rộng " + extTotal.toLocaleString("vi-VN") + " lá phụ",
     sections:sections, nodes:nodes, byLabel:{}, totalLeaves:total,
     relations:relations, minis:[], formulas:[], traps:[], chains:[]};
   all.maxDepth = Math.max.apply(null, nodes.map(function(n){ return n.depth; }));
@@ -407,7 +489,8 @@ var ALL = (function(){
   return all;
 })();
 function displayLabel(n){
-  var p = "";
+  var p = n.role ? n.role + " · " : "";
+  if (n.focus) p += "★ ";
   if (n.flags.indexOf("*")>=0) p += "★ ";
   if (n.flags.indexOf("F")>=0) p += "ƒx ";
   if (n.flags.indexOf("!")>=0) p += "⚠ ";
@@ -447,7 +530,24 @@ function currentTree(){ return mode==="all" ? ALL : DATA[cur]; }
 var view = {k:1, x:0, y:0};
 var layout = {w:0, h:0, visible:[]};
 var flashId = null;
-var relOn = true; /* relation-line layer toggle, on by default */
+var relOn = false; /* relation lines off by default; toggle with Đường quan hệ */
+var focusOn = true; /* exam-focus filter on by default */
+function markFocus(ch){
+  ch.nodes.slice().reverse().forEach(function(n){
+    n.focusDetail = n.focus || /[*F!D]/.test(n.flags) ||
+      n.children.some(function(c){ return c.focusDetail; });
+  });
+  ch.nodes.forEach(function(n){
+    n.focusPath = !!n.focusDetail || !!(n.parent && n.parent.focusPath) || n.depth<=1;
+  });
+}
+DATA.forEach(markFocus); markFocus(ALL);
+function dimTier(n){
+  if (!focusOn) return 0;
+  if (n.extensionPath) return 2;
+  if (n.focusPath || (mode==="all" && n.depth<=2)) return 0;
+  return 1;
+}
 var focusId = null; /* node whose relation lines are lit up (hover or tap) */
 var relFocusIds = {}; /* resolved endpoints of lit relations, ringed in render */
 
@@ -475,7 +575,7 @@ function computeLayout(ch){
   });
   var visW = ROOT_W + 220;
   visible.forEach(function(n){
-    n.w = textW(displayLabel(n), fontFor(n.depth));
+    n.w = textW(displayLabel(n), fontForNode(n));
     var right = n.x + n.w + (n.children.length ? 210 : 34) + (n.deep ? 110 : 0);
     if (right > visW) visW = right;
   });
@@ -507,7 +607,7 @@ function render(){
       '" height="' + (b.y1-b.y0+14) + '" rx="18" fill="none" stroke="' + b.sec.color +
       '" stroke-width="1.4" stroke-dasharray="7 6" opacity="0.55"/>');
   });
-  layout.visible.forEach(function(n){ n.w = textW(displayLabel(n), fontFor(n.depth)); });
+  layout.visible.forEach(function(n){ n.w = textW(displayLabel(n), fontForNode(n)); });
   var rootY = layout.h/2, rootX = ROOT_W/2 + 6;
   /* branches */
   ch.sections.forEach(function(sec){
@@ -516,11 +616,13 @@ function render(){
   });
   layout.visible.forEach(function(n){
     if (n.collapsed) return;
-    var x1 = n.x + n.w + 8 + (n.deep ? textW("◆ ĐÀO SÂU", "700 11px 'Be Vietnam Pro', Arial, sans-serif") + 36 : 0);
+    var x1 = n.x + n.w + 8 + (n.deep ? textW("◆ ĐÀO SÂU", "700 11px Arial, Helvetica, sans-serif") + 36 : 0);
     n.children.forEach(function(c){
       var wdt = Math.max(1.4, 4.4 - c.depth*0.45);
+      var tier = dimTier(c);
       out.push('<path d="' + branchPath(x1, n.y, c.x-12, c.y) + '" fill="none" stroke="' + n.color +
-        '" stroke-width="' + wdt.toFixed(1) + '" stroke-linecap="round" opacity="0.8"/>');
+        '" stroke-width="' + wdt.toFixed(1) + '" stroke-linecap="round" opacity="' +
+        (tier===2 ? "0.10" : (tier===1 ? "0.38" : "0.8")) + '"/>');
     });
   });
   /* relation lines: suy ra / móc câu / đối lập / bẫy, re-routed to visible ancestors when collapsed */
@@ -550,9 +652,9 @@ function render(){
       seen[key] = 1; drawn.push(it);
     });
     drawn.sort(function(p, q){ return p.touch - q.touch; }); /* lit lines painted last, on top */
-    function badgeW(text){ return textW(text, "700 12px 'Be Vietnam Pro', Arial, sans-serif") + 16; }
+    function badgeW(text){ return textW(text, "700 12px Arial, Helvetica, sans-serif") + 16; }
     function anchorX(n){
-      var pill = n.deep ? textW("◆ ĐÀO SÂU", "700 11px 'Be Vietnam Pro', Arial, sans-serif") + 36 : 0;
+      var pill = n.deep ? textW("◆ ĐÀO SÂU", "700 11px Arial, Helvetica, sans-serif") + 36 : 0;
       if (!n.children.length) return n.x + n.w + 16 + pill;
       if (!n.collapsed) return n.x + n.w + 48 + pill;
       var bw = badgeW(n.leaves + " lá");
@@ -580,7 +682,7 @@ function render(){
       it.lit = it.touch; it.dim = !!focusId && !it.lit;
       var big = a.depth<=2 && b.depth<=2;
       it.lfs = it.lit ? 14 : (big ? 13.5 : 12.5);
-      it.lw = textW(it.rel.label, "600 " + it.lfs + "px 'Be Vietnam Pro', Arial, sans-serif") + 18;
+      it.lw = textW(it.rel.label, "600 " + it.lfs + "px Arial, Helvetica, sans-serif") + 18;
       it.lh = it.lfs + 9;
     });
     /* place labels near their curve midpoint, nearest spot that covers neither nodes nor other labels */
@@ -653,12 +755,14 @@ function render(){
   });
   /* nodes */
   layout.visible.forEach(function(n){
-    var fs = fontSizeFor(n.depth);
+    var fs = fontSizeForNode(n);
     var label = displayLabel(n);
     n.w = textW(label, fontFor(n.depth));
-    var bold = n.depth<=2 || n.flags.indexOf("F")>=0 || n.deep;
-    var fill = n.flags.indexOf("!")>=0 ? TRAP : (n.deep ? DEEP : (n.depth<=2 ? n.color : INK));
-    var g = ['<g class="node' + (flashId===n.id ? ' flash' : '') + '" data-node="' + n.id + '">'];
+    var bold = n.depth<=2 || n.focus || n.flags.indexOf("F")>=0 || n.deep;
+    var fill = (n.focus || n.flags.indexOf("*")>=0) ? "#8F1D2C" :
+      (n.extension ? "#8A7B6E" : (n.flags.indexOf("!")>=0 ? TRAP : (n.deep ? DEEP : (n.depth<=2 ? n.color : INK))));
+    var tier = dimTier(n);
+    var g = ['<g class="node' + (flashId===n.id ? ' flash' : '') + (tier ? ' dim' + tier : '') + '" data-node="' + n.id + '">'];
     g.push('<rect class="hit" x="' + (n.x-16) + '" y="' + (n.y-ROW_H/2) + '" width="' + (n.w+120) + '" height="' + ROW_H + '"/>');
     if (flashId===n.id){
       g.push('<rect class="flashring" x="' + (n.x-12) + '" y="' + (n.y-fs*0.95) + '" width="' + (n.w+34) +
@@ -672,9 +776,9 @@ function render(){
       g.push('<rect x="' + (n.x-8) + '" y="' + (n.y-fs*0.86) + '" width="' + (n.w+24) + '" height="' + (fs*1.52) +
         '" rx="10" fill="' + DEEP_BG + '" stroke="' + DEEP + '" stroke-width="1.6"/>');
     }
-    if (n.flags.indexOf("*")>=0){
+    if (n.extension){
       g.push('<rect x="' + (n.x-7) + '" y="' + (n.y-fs*0.82) + '" width="' + (n.w+20) + '" height="' + (fs*1.45) +
-        '" rx="9" fill="#F6D87C" opacity="0.9"/>');
+        '" rx="9" fill="#EFE7DA" stroke="#B9A893" stroke-width="1.3" stroke-dasharray="5 4"/>');
     }
     if (n.flags.indexOf("!")>=0){
       g.push('<rect x="' + (n.x-7) + '" y="' + (n.y-fs*0.82) + '" width="' + (n.w+20) + '" height="' + (fs*1.45) +
@@ -684,40 +788,48 @@ function render(){
       g.push('<rect x="' + (n.x-8) + '" y="' + (n.y-fs*0.86) + '" width="' + (n.w+24) + '" height="' + (fs*1.52) +
         '" rx="10" fill="#FFFFFF" stroke="' + n.color + '" stroke-width="1.8"/>');
     }
+    if (n.focus || n.flags.indexOf("*")>=0){
+      g.push('<rect x="' + (n.x-8) + '" y="' + (n.y-fs*0.88) + '" width="' + (n.w+22) + '" height="' + (fs*1.56) +
+        '" rx="10" fill="#FFF0A6" fill-opacity="0.72" stroke="#C1272D" stroke-width="2.1"/>');
+    }
     var parenAt = label.indexOf(" (");
     var textHtml;
-    if (parenAt>0){
-      textHtml = esc(label.slice(0, parenAt)) +
-        '<tspan font-size="' + (fs*0.84).toFixed(1) + '" fill="' + GRAY + '">' + esc(label.slice(parenAt)) + '</tspan>';
-    } else {
-      textHtml = esc(label);
-    }
+    var rolePrefix = n.role ? n.role + " · " : "";
+    var labelBody = rolePrefix ? label.slice(rolePrefix.length) : label;
+    var bodyParenAt = labelBody.indexOf(" (");
+    var bodyHtml = bodyParenAt>0 ?
+      esc(labelBody.slice(0, bodyParenAt)) +
+        '<tspan font-size="' + (fs*0.84).toFixed(1) + '" fill="' + GRAY + '">' + esc(labelBody.slice(bodyParenAt)) + '</tspan>' :
+      esc(labelBody);
+    textHtml = (rolePrefix ?
+      '<tspan font-size="' + (fs*0.82).toFixed(1) + '" font-weight="700" fill="#857468">' + esc(rolePrefix) + '</tspan>' : '') + bodyHtml;
     g.push('<text x="' + n.x + '" y="' + (n.y + fs*0.36) + '" font-size="' + fs + '"' +
       (bold ? ' font-weight="700"' : '') + ' fill="' + fill + '">' + textHtml + '</text>');
     if (n.deep){
-      var pw = textW("◆ ĐÀO SÂU", "700 11px 'Be Vietnam Pro', Arial, sans-serif") + 14;
+      var pw = textW("◆ ĐÀO SÂU", "700 11px Arial, Helvetica, sans-serif") + 14;
       g.push('<rect x="' + (n.x + n.w + 22) + '" y="' + (n.y-10) + '" width="' + pw + '" height="20" rx="10" fill="' + DEEP + '"/>' +
         '<text x="' + (n.x + n.w + 22 + pw/2) + '" y="' + (n.y+4) + '" font-size="11" font-weight="700" text-anchor="middle" fill="#FFF7E8">◆ ĐÀO SÂU</text>');
     }
     if (n.children.length){
-      var bx = n.x + n.w + 28 + (n.deep ? textW("◆ ĐÀO SÂU", "700 11px 'Be Vietnam Pro', Arial, sans-serif") + 36 : 0);
+      var bx = n.x + n.w + 28 + (n.deep ? textW("◆ ĐÀO SÂU", "700 11px Arial, Helvetica, sans-serif") + 36 : 0);
       var ang = n.collapsed ? 0 : 90;
       g.push('<circle class="hit" cx="' + bx + '" cy="' + n.y + '" r="23"/>');
-      g.push('<circle cx="' + bx + '" cy="' + n.y + '" r="14" fill="' + (n.collapsed ? n.color : "#FFFDF8") +
-        '" stroke="' + n.color + '" stroke-width="2"/>');
+      var btnColor = n.focus ? "#C1272D" : (n.extension ? "#8A7B6E" : n.color);
+      g.push('<circle cx="' + bx + '" cy="' + n.y + '" r="14" fill="' + (n.collapsed ? btnColor : "#FFFDF8") +
+        '" stroke="' + btnColor + '" stroke-width="2"/>');
       g.push('<path d="M ' + (bx-3.5) + ' ' + (n.y-6) + ' L ' + (bx+4.5) + ' ' + n.y + ' L ' + (bx-3.5) + ' ' + (n.y+6) +
-        '" fill="none" stroke="' + (n.collapsed ? "#FFFFFF" : n.color) +
+        '" fill="none" stroke="' + (n.collapsed ? "#FFFFFF" : btnColor) +
         '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(' + ang +
         'deg);transform-origin:' + bx + 'px ' + n.y + 'px;transition:transform .25s ease"/>');
       if (n.collapsed){
         var badge = n.leaves + " lá";
-        var bw = textW(badge, "700 12px 'Be Vietnam Pro', Arial, sans-serif") + 16;
+        var bw = textW(badge, "700 12px Arial, Helvetica, sans-serif") + 16;
         g.push('<rect x="' + (bx+17) + '" y="' + (n.y-11) + '" width="' + bw + '" height="22" rx="11" fill="' + n.color + '" opacity="0.16"/>');
         g.push('<text x="' + (bx+17+bw/2) + '" y="' + (n.y+4.5) + '" font-size="12" font-weight="700" text-anchor="middle" fill="' +
           n.color + '">' + badge + '</text>');
         if (n.deepCount){
           var dbadge = "◆ " + n.deepCount + " đào sâu";
-          var dw = textW(dbadge, "700 12px 'Be Vietnam Pro', Arial, sans-serif") + 16;
+          var dw = textW(dbadge, "700 12px Arial, Helvetica, sans-serif") + 16;
           var dx0 = bx + 17 + bw + 6;
           g.push('<rect x="' + dx0 + '" y="' + (n.y-11) + '" width="' + dw + '" height="22" rx="11" fill="' + DEEP_BG + '" stroke="' + DEEP + '" stroke-width="1.2"/>');
           g.push('<text x="' + (dx0+dw/2) + '" y="' + (n.y+4.5) + '" font-size="12" font-weight="700" text-anchor="middle" fill="' +
@@ -755,7 +867,12 @@ function fitView(){
   view.y = (r.height - layout.h*view.k)/2;
   applyView();
 }
-function startView(){ fitView(); }
+function startView(){
+  fitView();
+  if (view.k < 0.58){ /* keep opening text readable; user can pan or press Vừa màn hình */
+    view.k = 0.58; view.x = 8; view.y = 8; applyView();
+  }
+}
 function centerNode(n, k){
   var r = wrap.getBoundingClientRect();
   if (k) view.k = k;
@@ -805,7 +922,9 @@ function renderDrawer(){
     h += '<div class="legRow"><span class="sw" style="background:' + sec.color + '"></span><span>' + esc(sec.name) +
       (mode==="all" ? ' · ' + sec.root.leaves + ' lá' : '') + '</span></div>';
   });
-  h += '<div class="legRow"><span class="sw" style="background:#F6D87C"></span><span>★ highlight vàng: phải thuộc</span></div>';
+  h += '<div class="legRow"><span class="sw" style="background:#FFF0A6;border:2px solid #C1272D"></span><span>★ đỏ: cụm trọng tâm ra thi, mỗi mục trọng tâm mở đầu bằng 3-5 cụm này</span></div>';
+  h += '<div class="legRow"><span class="sw" style="background:#EFE7DA;border:1.5px dashed #B9A893"></span><span>Mở rộng: phần phụ ít khả năng ra thi, đóng sẵn ở cuối mỗi mục</span></div>';
+  h += '<div class="legRow"><span class="sw" style="background:#D8C9B8"></span><span>Nhánh con xếp theo vai trò: Phán quyết, Lý thuyết gốc, Cơ chế, Ví dụ, Bẫy kề</span></div>';
   h += '<div class="legRow"><span class="sw" style="background:#fff;border:1.5px solid #A85D6E"></span><span>ƒx khung trắng: công thức</span></div>';
   h += '<div class="legRow"><span class="sw" style="background:#F7E3E0"></span><span>⚠ đỏ hồng: bẫy Đúng/Sai</span></div>';
   h += '<div class="legRow"><span class="sw" style="background:' + TEAL + '"></span><span>nét liền xanh ngọc có mũi tên: suy ra, dẫn tới, là tiền đề, là biểu hiện</span></div>';
@@ -854,19 +973,25 @@ function renderDrawer(){
 var tabsEl = document.getElementById("tabs");
 var allBtn = document.createElement("button");
 allBtn.className = "allTab";
-allBtn.innerHTML = '<span class="full">Tất cả chương</span><span class="short">Tất cả</span>';
+allBtn.innerHTML = '<span class="tabName"><span class="full">Tất cả chương</span><span class="short">Tất cả</span></span><span class="tabPri">' + ALL.mainLeaves.toLocaleString("vi-VN") + ' lá chính</span>';
 allBtn.title = "Cả 6 chương trong một sơ đồ";
 allBtn.onclick = showAll;
 tabsEl.appendChild(allBtn);
+var CHAPTER_PRIORITY = [
+  ["chỉ quy luật", "quy luật"], ["★ trọng tâm", "★ chính"], ["★ trọng tâm", "★ chính"],
+  ["1 câu", "1 câu"], ["C5+6: 1-2 câu", "1-2 câu chung"], ["C5+6: 1-2 câu", "1-2 câu chung"]
+];
 DATA.forEach(function(ch, i){
   var b = document.createElement("button");
-  b.innerHTML = '<span class="full">Chương ' + ch.num + '</span><span class="short">C' + ch.num + '</span>';
-  b.title = ch.short;
+  b.innerHTML = '<span class="tabName"><span class="full">Chương ' + ch.num + '</span><span class="short">C' + ch.num +
+    '</span></span><span class="tabPri"><span class="full">' + CHAPTER_PRIORITY[i][0] +
+    '</span><span class="short">' + CHAPTER_PRIORITY[i][1] + '</span></span>';
+  b.title = ch.short + " · " + CHAPTER_PRIORITY[i][0];
   b.onclick = function(){ showChapter(i); };
   tabsEl.appendChild(b);
 });
 var lastBtn = document.createElement("button");
-lastBtn.innerHTML = '<span class="full">Toán + Đúng/Sai</span><span class="short">Toán</span>';
+lastBtn.innerHTML = '<span class="tabName"><span class="full">Toán + Đúng/Sai</span><span class="short">Toán</span></span><span class="tabPri">ôn cuối</span>';
 lastBtn.onclick = showLast;
 tabsEl.appendChild(lastBtn);
 document.getElementById("lastWrap").innerHTML = LAST_HTML;
@@ -876,7 +1001,21 @@ function setTabOn(idx){
   for (var i=0;i<btns.length;i++) btns[i].classList.toggle("on", i===idx);
 }
 function collapseToDepth(ch, maxDepth){
-  ch.nodes.forEach(function(n){ n.collapsed = n.children.length>0 && n.depth>=maxDepth; });
+  ch.nodes.forEach(function(n){
+    n.collapsed = n.children.length>0 && (n.depth>=maxDepth || n.extension);
+  });
+}
+function chapterPlanText(ch){
+  var plans = [
+    "Chỉ ôn quy luật kinh tế",
+    "Trọng tâm chính của đề",
+    "Trọng tâm chính của đề",
+    "Khoảng 1 câu: độc quyền và độc quyền nhà nước",
+    "Chương 5+6 khoảng 1-2 câu: đặc trưng, lợi ích, CNH-HĐH",
+    "Chương 5+6 khoảng 1-2 câu: giữ nguyên tắc và độc lập tự chủ"
+  ];
+  return plans[ch.num-1] + " · Cây chính " + ch.mainLeaves.toLocaleString("vi-VN") +
+    " lá trọng tâm · Mở rộng " + ch.extensionLeaves.toLocaleString("vi-VN") + " lá phụ";
 }
 function setLevelExtras(show){
   document.getElementById("levelChBtn").classList.toggle("show", show);
@@ -892,7 +1031,7 @@ function showChapter(i){
   document.getElementById("stage").style.display = "flex";
   document.getElementById("strip").style.display = "flex";
   document.getElementById("chTitle").textContent = "Chương " + ch.num + " · " + ch.short;
-  document.getElementById("chSub").textContent = ch.subtitle + " · sâu tối đa " + (ch.maxDepth + 1) + " cấp tính cả nút gốc chương";
+  document.getElementById("chSub").textContent = chapterPlanText(ch);
   var sel = document.getElementById("sectionJump");
   sel.innerHTML = '<option value="">Nhảy tới mục...</option>';
   ch.sections.forEach(function(sec, si){
@@ -928,7 +1067,7 @@ function showAll(){
   if (!ALL.initialized){ collapseToDepth(ALL, 1); ALL.initialized = true; }
   render();
   renderDrawer();
-  fitView();
+  startView();
 }
 function showLast(){
   mode = "last";
@@ -958,43 +1097,49 @@ document.getElementById("fitBtn").onclick = fitView;
 document.getElementById("expandBtn").onclick = function(){
   interacted = true;
   currentTree().nodes.forEach(function(n){ n.collapsed = false; });
-  render(); fitView();
+  render(); startView();
 };
 document.getElementById("collapseBtn").onclick = function(){
   interacted = true;
-  collapseToDepth(currentTree(), 1);
+  collapseToDepth(currentTree(), mode==="all" ? 2 : 1);
   render(); fitView();
 };
 document.getElementById("levelChBtn").onclick = function(){
   interacted = true;
   collapseToDepth(ALL, 1);
-  render(); fitView();
+  render(); startView();
 };
 document.getElementById("levelSecBtn").onclick = function(){
   interacted = true;
   collapseToDepth(ALL, 2);
-  render(); fitView();
+  render(); startView();
 };
 document.getElementById("level2Btn").onclick = function(){
   interacted = true;
   collapseToDepth(currentTree(), mode==="all" ? 3 : 2);
-  render(); fitView();
+  render(); startView();
 };
 document.getElementById("level3Btn").onclick = function(){
   interacted = true;
   collapseToDepth(currentTree(), mode==="all" ? 4 : 3);
-  render(); fitView();
+  render(); startView();
 };
+document.querySelectorAll(".morePanel button").forEach(function(b){
+  b.addEventListener("click", function(){
+    var d = document.querySelector(".moreTools");
+    if (d) d.removeAttribute("open");
+  });
+});
 var drawerBtn = document.getElementById("drawerBtn");
 function setDrawer(open){
   drawer.classList.toggle("open", open);
   drawerBtn.classList.toggle("on", open);
+  drawerBtn.setAttribute("aria-expanded", open ? "true" : "false");
 }
 drawerBtn.onclick = function(){ setDrawer(!drawer.classList.contains("open")); };
-document.getElementById("versionStamp").textContent =
-  "Bản mới nhất · " + ALL.totalLeaves.toLocaleString("vi-VN") + " lá · cập nhật " + VERSION_TIME;
 document.getElementById("deepBtn").onclick = function(){
   interacted = true;
+  setFocus(false);
   var ch = currentTree();
   collapseToDepth(ch, 1);
   var first = null;
@@ -1009,25 +1154,18 @@ document.getElementById("deepBtn").onclick = function(){
   render();
   if (first){ centerNode(first, 0.95); showNodeInfo(first); } else fitView();
 };
-document.getElementById("deepHintBtn").onclick = function(){
-  interacted = true;
-  showChapter(0);
-  var target = null;
-  DATA[0].nodes.forEach(function(n){
-    if (!target && n.text.indexOf("do con người tạo ra") >= 0) target = n;
-  });
-  if (!target) return;
-  var p = target.parent;
-  while (p){ p.collapsed = false; p = p.parent; }
-  flashId = target.id; focusId = target.id;
-  render();
-  centerNode(target, 0.95);
-  showNodeInfo(target);
-};
+var focusBtn = document.getElementById("focusBtn");
+function setFocus(on){
+  focusOn = on;
+  focusBtn.classList.toggle("on", on);
+  focusBtn.setAttribute("aria-pressed", on ? "true" : "false");
+}
+focusBtn.onclick = function(){ setFocus(!focusOn); render(); };
 var relBtn = document.getElementById("relBtn");
 relBtn.onclick = function(){
   relOn = !relOn;
   relBtn.classList.toggle("on", relOn);
+  relBtn.setAttribute("aria-pressed", relOn ? "true" : "false");
   render();
 };
 
@@ -1171,6 +1309,7 @@ document.addEventListener("click", function(e){
   if (!e.target.closest(".searchbox")) resultsEl.classList.remove("open");
 });
 function jumpTo(ci, node){
+  if (node.extensionPath) setFocus(false);
   resultsEl.classList.remove("open");
   searchInput.blur();
   interacted = true;
@@ -1196,7 +1335,7 @@ function jumpTo(ci, node){
     document.getElementById("strip").style.display = "flex";
     var ch = DATA[cur];
     document.getElementById("chTitle").textContent = "Chương " + ch.num + " · " + ch.short;
-    document.getElementById("chSub").textContent = ch.subtitle + " · sâu tối đa " + (ch.maxDepth + 1) + " cấp tính cả nút gốc chương";
+    document.getElementById("chSub").textContent = chapterPlanText(ch);
     var sel = document.getElementById("sectionJump");
     sel.innerHTML = '<option value="">Nhảy tới mục...</option>';
     ch.sections.forEach(function(sec, si){
@@ -1215,9 +1354,9 @@ function jumpTo(ci, node){
 }
 
 window.addEventListener("resize", function(){
-  if (!interacted && mode !== "last") fitView(); else applyView();
+  if (!interacted && mode !== "last") startView(); else applyView();
 });
-showAll();
+showChapter(2); /* open on Chương 3, a main exam chapter, at section level */
 window.__treeReady = true;
 requestAnimationFrame(function(){
   document.getElementById("loading").classList.add("hidden");
@@ -1226,7 +1365,7 @@ if (document.fonts && document.fonts.ready){
   document.fonts.ready.then(function(){
     DATA.forEach(computeCols);
     computeCols(ALL);
-    if (mode !== "last"){ render(); if (!interacted) fitView(); }
+    if (mode !== "last"){ render(); if (!interacted) startView(); }
   });
 }
 </script>
